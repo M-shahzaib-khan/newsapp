@@ -16,7 +16,7 @@ export class News extends Component {
         if (this.state.page + 1 > Math.ceil(this.state.totalResults / this.props.pageSize)) {
 
         } else {
-            let url = `https://newsapi.org/v2/top-headlines?country=us&apiKey=2feb0cbf60c44210a7b155c746b5f328&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
+            let url = `https://newsapi.org/v2/top-headlines?country=us&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
             let data = await fetch(url);
             let parsedData = await data.json();
             this.setState(
@@ -30,7 +30,7 @@ export class News extends Component {
     }
 
     handlePrevClick = async () => {
-        let url = `https://newsapi.org/v2/top-headlines?country=us&apiKey=2feb0cbf60c44210a7b155c746b5f328&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
+        let url = `https://newsapi.org/v2/top-headlines?country=us&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
         let data = await fetch(url);
         let parsedData = await data.json();
         this.setState(
@@ -41,7 +41,7 @@ export class News extends Component {
     }
 
     async componentDidMount() {
-        let url =  `https://newsapi.org/v2/top-headlines?country=us&apiKey=2feb0cbf60c44210a7b155c746b5f328&page=1&pageSize=${this.props.pageSize}`;
+        let url =  `https://newsapi.org/v2/top-headlines?country=us&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=1&pageSize=${this.props.pageSize}`;
         let data = await fetch(url);
         let parsedData = await data.json();
         this.setState({ articles: parsedData.articles, totalResults: parsedData.totalResults });
